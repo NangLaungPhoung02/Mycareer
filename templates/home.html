@@ -1,73 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MyCareer</title>
-
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='css/style.css') }}"
-    >
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-
 <body>
 
     <header class="navbar">
-        <div class="container">
+        <a href="/" class="logo">
+            <span class="logo-icon">▣</span>
+            <span>My <strong>Career</strong></span>
+        </a>
 
-            <a href="/" class="logo">
-                My<span>Career</span>
-            </a>
+        <nav class="nav-links">
+            <a class="nav-active" href="/">Home</a>
+            <a href="#opportunities">Explore</a>
+            <a href="#how-it-works">How it works</a>
+        </nav>
 
-            <nav>
-                <a href="/">Home</a>
-                <a href="/login">Login</a>
-                <a href="/register" class="register-button">
-                    Register
-                </a>
-            </nav>
-
+        <div class="nav-account">
+            <a href="/login">Log in</a>
+            <a class="nav-register" href="/register">Get started</a>
         </div>
     </header>
 
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">YOUR CAREER STARTS HERE</p>
 
-    <main class="hero">
+                <h1>Find the work<br>that <span>moves</span> you<br>forward.</h1>
 
-        <div class="hero-content">
+                <p class="hero-description">
+                    Keep your job search organised. Track opportunities,
+                    applications, interviews and follow-ups in one place.
+                </p>
 
-            <p class="hero-label">
-                Internship Application Tracker
-            </p>
+                <div class="filter-pills">
+                    <span class="pill-selected">All jobs</span>
+                    <span>Internships</span>
+                    <span>Full-time</span>
+                    <span>Part-time</span>
+                </div>
 
-            <h1>
-                Organise your job search in one place
-            </h1>
+                <div class="filter-pills location-pills">
+                    <span class="pill-outline-selected">All</span>
+                    <span>Remote</span>
+                    <span>On-site</span>
+                    <span>Hybrid</span>
+                </div>
 
-            <p class="hero-description">
-                Track applications, interviews, offers and important
-                follow-up dates with MyCareer.
-            </p>
+                <form class="search-box" action="/register" method="get">
+                    <span class="search-icon">⌕</span>
+                    <input
+                        type="search"
+                        name="keyword"
+                        placeholder="Job title, keyword, or company..."
+                        aria-label="Job title, keyword, or company"
+                    >
+                    <button type="submit">Start tracking <span>→</span></button>
+                </form>
 
-            <div class="hero-buttons">
-                <a href="/register" class="primary-button">
-                    Get Started
-                </a>
-
-                <a href="/login" class="secondary-button">
-                    Login
-                </a>
+                <div class="hero-benefits">
+                    <div>
+                        <strong>Applications</strong>
+                        <small>TRACKED IN ONE PLACE</small>
+                    </div>
+                    <div>
+                        <strong>Interviews</strong>
+                        <small>PREPARED AND ORGANISED</small>
+                    </div>
+                    <div>
+                        <strong>Follow-ups</strong>
+                        <small>NEVER FORGOTTEN</small>
+                    </div>
+                </div>
             </div>
 
+            <div class="hero-image">
+                <img
+                    src="{{ url_for('static', filename='images/Home1.jpeg') }}"
+                    alt="A person working on a laptop"
+                >
+            </div>
+        </section>
+
+        <section class="categories" id="opportunities">
+            <div class="section-heading">
+                <h2>Explore by category</h2>
+                <p>Find an opportunity that fits your career stage and lifestyle.</p>
+            </div>
+
+            <div class="category-grid">
+                <a class="category-card" href="/register">
+                    <span class="category-icon green">♧</span>
+                    <span><strong>Internships</strong><small>Get hands-on experience</small></span>
+                    <span class="arrow">→</span>
+                </a>
+
+                <a class="category-card" href="/register">
+                    <span class="category-icon blue">▣</span>
+                    <span><strong>Full-time</strong><small>Build your next career step</small></span>
+                    <span class="arrow">→</span>
+                </a>
+
+                <a class="category-card" href="/register">
+                    <span class="category-icon orange">◷</span>
+                    <span><strong>Part-time</strong><small>Find a flexible schedule</small></span>
+                    <span class="arrow">→</span>
+                </a>
+
+                <a class="category-card" href="/register">
+                    <span class="category-icon purple">▱</span>
+                    <span><strong>Remote</strong><small>Work from wherever you are</small></span>
+                    <span class="arrow">→</span>
+                </a>
+
+                <a class="category-card" href="/register">
+                    <span class="category-icon gray">▤</span>
+                    <span><strong>On-site</strong><small>Work with a team in person</small></span>
+                    <span class="arrow">→</span>
+                </a>
+
+                <a class="category-card" href="/register">
+                    <span class="category-icon teal">⇄</span>
+                    <span><strong>Hybrid</strong><small>Mix office and remote work</small></span>
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="how-it-works" id="how-it-works">
+            <div class="section-heading">
+                <h2>How it works</h2>
+                <p>Four simple steps to keep your job search moving.</p>
+            </div>
+
+            <div class="steps-grid">
+                <article class="step">
+                    <span class="step-icon">⌕</span>
+                    <p class="step-number">STEP 1</p>
+                    <h3>Find an opportunity</h3>
+                    <p>Save roles that match your interests and career goals.</p>
+                </article>
+
+                <article class="step">
+                    <span class="step-icon">▤</span>
+                    <p class="step-number">STEP 2</p>
+                    <h3>Add your application</h3>
+                    <p>Keep company details, dates and notes together.</p>
+                </article>
+
+                <article class="step">
+                    <span class="step-icon">➤</span>
+                    <p class="step-number">STEP 3</p>
+                    <h3>Prepare for interviews</h3>
+                    <p>Record interview times and the next steps to take.</p>
+                </article>
+
+                <article class="step">
+                    <span class="step-icon">✓</span>
+                    <p class="step-number">STEP 4</p>
+                    <h3>Track your progress</h3>
+                    <p>See where each application stands at a glance.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <section class="footer-cta">
+            <h2>Ready to take the next step?</h2>
+            <p>
+                Create your free profile and start organising your
+                applications with MyCareer.
+            </p>
+
+            <div class="footer-buttons">
+                <a class="footer-primary" href="/register">Get Started — It's Free →</a>
+                <a class="footer-secondary" href="#opportunities">Explore opportunities</a>
+            </div>
+        </section>
+
+        <div class="footer-links">
+            <div class="footer-about">
+                <a href="/" class="footer-logo">My <strong>Career</strong></a>
+                <p>Helping you organise your applications and move toward your career goals.</p>
+            </div>
+
+            <div>
+                <h3>MYCAREER</h3>
+                <a href="/">Home</a>
+                <a href="#opportunities">Explore</a>
+                <a href="#how-it-works">How it works</a>
+            </div>
+
+            <div>
+                <h3>YOUR ACCOUNT</h3>
+                <a href="/register">Create an account</a>
+                <a href="/login">Log in</a>
+            </div>
         </div>
 
-    </main>
+        <div class="footer-bottom">
+            <span>© 2026 MyCareer. All rights reserved.</span>
+            <span>Built for your next career step.</span>
+        </div>
+    </footer>
 
 </body>
 </html>
