@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Create your account{% endblock %}
+{% block content %}
+<section class="auth-section"><div class="auth-card"><a class="brand auth-brand" href="{{ url_for('home') }}"><span class="brand-mark">m</span>mycareer</a><div class="eyebrow">A FRESH START</div><h1>Make space for what's next.</h1><p class="muted">Create a free account to start organising your opportunities.</p>
+<form method="post" class="form-stack">
+<label>Your name<input type="text" name="name" autocomplete="name" placeholder="Nang Laung" required maxlength="80"></label>
+<label>Email address<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></label>
+<label>Password<input type="password" name="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8"></label>
+<button class="button full-width" type="submit">Create account <span aria-hidden="true">→</span></button>
+</form><p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p></div></section>
+{% endblock %}
