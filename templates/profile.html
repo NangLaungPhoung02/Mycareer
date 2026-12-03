@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<section class="app-page"><div class="container profile-container"><div class="page-heading"><div><div class="eyebrow">ACCOUNT SETTINGS</div><h1>Your profile</h1><p class="muted">Update the details connected to your MyCareer account.</p></div></div>
+<div class="content-panel profile-panel"><div class="profile-avatar">{{ current_user.name[:1]|upper }}</div><div class="profile-copy"><h2>Personal details</h2><p class="muted">Your email is used when you sign in.</p></div>
+<form method="post" class="form-stack profile-form"><label>Full name<input name="name" value="{{ current_user.name }}" required maxlength="80"></label><label>Email address<input type="email" name="email" value="{{ current_user.email }}" required maxlength="254"></label><div><button class="button" type="submit">Save changes</button></div></form></div></div></section>
+{% endblock %}
