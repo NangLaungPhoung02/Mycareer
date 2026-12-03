@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="auth-section"><div class="auth-card"><a class="brand auth-brand" href="{{ url_for('home') }}"><span class="brand-mark">m</span>mycareer</a><div class="eyebrow">WELCOME BACK</div><h1>Pick up where you left off.</h1><p class="muted">Sign in to see your career search in one place.</p>
+<form method="post" class="form-stack">
+<label>Email address<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
+<label>Password<input type="password" name="password" autocomplete="current-password" placeholder="Your password" required></label>
+<button class="button full-width" type="submit">Sign in <span aria-hidden="true">→</span></button>
+</form><p class="auth-switch">New to MyCareer? <a href="{{ url_for('register') }}">Create an account</a></p></div></section>
+{% endblock %}
