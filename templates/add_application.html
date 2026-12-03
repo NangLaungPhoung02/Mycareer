@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Add an application{% endblock %}
+{% block content %}
+<section class="app-page"><div class="container form-container"><a class="back-link" href="{{ url_for('applications') }}">← Back to applications</a><div class="page-heading compact-heading"><div><div class="eyebrow">A NEW OPPORTUNITY</div><h1>Add an application</h1><p class="muted">Capture the important details so nothing slips through.</p></div></div>
+<div class="content-panel form-panel"><form method="post" class="form-grid">
+<label>Company <span class="required">*</span><input name="company" placeholder="e.g. Canva" required maxlength="120" value="{{ request.form.get('company', '') }}"></label>
+<label>Role title <span class="required">*</span><input name="role" placeholder="e.g. Product Design Intern" required maxlength="160" value="{{ request.form.get('role', '') }}"></label>
+<label>Status<select name="status">{% for item in statuses %}<option value="{{ item }}" {{ 'selected' if request.form.get('status', 'Saved') == item else '' }}>{{ item }}</option>{% endfor %}</select></label>
+<label>Application date<input type="date" name="applied_date" value="{{ request.form.get('applied_date', today) }}"></label>
+<label>Follow-up date<input type="date" name="deadline" value="{{ request.form.get('deadline', '') }}"></label>
+<label>Job posting link<input type="url" name="job_url" placeholder="https://..." value="{{ request.form.get('job_url', '') }}"></label>
+<label class="span-two">Notes<textarea name="notes" rows="4" placeholder="Interview details, contact person, or anything you want to remember...">{{ request.form.get('notes', '') }}</textarea></label>
+<div class="form-actions span-two"><a class="button button-outline" href="{{ url_for('applications') }}">Cancel</a><button class="button" type="submit">Save application <span aria-hidden="true">→</span></button></div>
+</form></div></div></section>
+{% endblock %}
