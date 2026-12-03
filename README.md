@@ -1,144 +1,76 @@
-# Job & Internship Mycareer Website
+# MyCareer — Job & Internship Tracker
 
-A full-stack web application built with **Python (Flask)** that helps students and job seekers search for internships and job opportunities. Users can browse available positions, view detailed job information, and manage their accounts through a simple and responsive web interface.
+MyCareer is a Flask app that helps students keep their job and internship search organised. Create an account, track application details, and update each role as it moves through the process.
 
-## Features
+## What it does
 
-* User registration and login
-* Browse available jobs and internships
-* Search and filter opportunities
-* View detailed job descriptions
-* Save or apply for positions (future feature)
-* Responsive user interface
-* Secure user authentication
-* Database integration for storing users and job listings
+- Register and sign in with a securely hashed password
+- Add applications with company, role, status, dates, posting link, and notes
+- Search applications by company or role and filter by status
+- Update an application status or remove an application
+- See application counts and recent activity on a personal dashboard
+- Update your account name and email
+- Store each user's records separately in SQLite
 
-## Technologies Used
+## Built with
 
-### Backend
+Python, Flask, SQLite, Jinja templates, HTML, CSS, and JavaScript.
 
-* Python
-* Flask
-* SQLAlchemy
-* SQLite (can be upgraded to MySQL)
+## Run locally
 
-### Frontend
+1. Clone the repository and open its folder:
 
-* HTML5
-* CSS3
-* JavaScript
-* Jinja2 Templates
+   ```bash
+   git clone https://github.com/NangLaungPhoung02/Mycareer.git
+   cd Mycareer
+   ```
 
-### Tools
+2. Create and activate a virtual environment:
 
-* Git
-* GitHub
-* Visual Studio Code
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
 
-## Project Structure
+   On Windows, activate it with `.venv\\Scripts\\activate`.
 
-```text
-job-finder/
-│
-├── app.py
-├── requirements.txt
-├── README.md
-├── instance/
-├── static/
-│   ├── css/
-│   ├── js/
-│   └── images/
-├── templates/
-│   ├── base.html
-│   ├── index.html
-│   ├── login.html
-│   ├── register.html
-│   └── profile.html
-└── models.py
-```
+3. Install dependencies:
 
-## Installation
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-1. Clone the repository
+4. Set a private session key, then start Flask:
 
-```bash
-git clone [(https://github.com/NangLaungPhoung02/Mycareer.git)]
-```
+   ```bash
+   export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+   python app.py
+   ```
 
-2. Navigate to the project folder
+   In PowerShell, set it with `$env:SECRET_KEY = "your-generated-secret"`.
 
-```bash
-cd job-finder
-```
+5. Open [http://127.0.0.1:5000](http://127.0.0.1:5000), create an account, and add an application. The SQLite database is created automatically in `instance/mycareer.sqlite3`.
 
-3. Create a virtual environment
-
-```bash
-python -m venv .venv
-```
-
-4. Activate the virtual environment
-
-**macOS / Linux**
-
-```bash
-source .venv/bin/activate
-```
-
-**Windows**
-
-```bash
-.venv\Scripts\activate
-```
-
-5. Install the required packages
-
-```bash
-pip install -r requirements.txt
-```
-
-6. Run the application
-
-```bash
-python app.py
-```
-
-7. Open your browser and visit
+## Project structure
 
 ```text
-http://127.0.0.1:5000
+app.py
+database/
+  schema.sql
+static/
+  css/style.css
+  js/script.js
+templates/
+  base.html
+  home.html
+  login.html
+  register.html
+  dashboard.html
+  applications.html
+  add_application.html
+  profile.html
 ```
 
-## Future Improvements
+## Current scope
 
-* Company dashboard
-* Online job application
-* Resume upload
-* Email notifications
-* Bookmark favourite jobs
-* Job recommendation system
-* Admin management panel
-* Password reset feature
-
-## Learning Outcomes
-
-This project was developed to strengthen my understanding of:
-
-* Full-stack web development
-* Flask framework
-* Database design and integration
-* User authentication
-* HTML, CSS, and JavaScript
-* Git and GitHub version control
-* MVC architecture
-
-## Author
-
-Developed by **Nang Laung Phoung**
-
-GitHub: [https://github.com/NangLaungPhoung02]
-
-## License
-
-This project is developed for educational and portfolio purposes.
-# Mycareer
+This version is a personal application tracker. It does not yet include a public job board, resume uploads, email notifications, or password reset. Keep `SECRET_KEY` private when deploying the app.
