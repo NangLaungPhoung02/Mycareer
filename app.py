@@ -226,7 +226,7 @@ def update_status(application_id):
             flash("Application status updated.", "success")
         else:
             flash("That application could not be found.", "error")
-    return redirect(request.referrer or url_for("applications"))
+    return redirect(url_for("applications"))
 
 
 @app.post("/applications/<int:application_id>/delete")
