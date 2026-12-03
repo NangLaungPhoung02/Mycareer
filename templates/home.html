@@ -1,73 +1,34 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>MyCareer</title>
-
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='css/style.css') }}"
-    >
-</head>
-
-<body>
-
-    <header class="navbar">
-        <div class="container">
-
-            <a href="/" class="logo">
-                My<span>Career</span>
-            </a>
-
-            <nav>
-                <a href="/">Home</a>
-                <a href="/login">Login</a>
-                <a href="/register" class="register-button">
-                    Register
-                </a>
-            </nav>
-
-        </div>
-    </header>
-
-
-    <main class="hero">
-
-        <div class="hero-content">
-
-            <p class="hero-label">
-                Internship Application Tracker
-            </p>
-
-            <h1>
-                Organise your job search in one place
-            </h1>
-
-            <p class="hero-description">
-                Track applications, interviews, offers and important
-                follow-up dates with MyCareer.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="/register" class="primary-button">
-                    Get Started
-                </a>
-
-                <a href="/login" class="secondary-button">
-                    Login
-                </a>
-            </div>
-
-        </div>
-
-    </main>
-
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Find your next opportunity{% endblock %}
+{% block content %}
+<section class="landing-hero">
+  <div class="container landing-grid">
+    <div class="landing-copy">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR CAREER, IN GOOD ORDER</div>
+      <h1>Make your next move <span>with confidence.</span></h1>
+      <p class="lead">One simple space to keep every role, application and follow-up moving forward.</p>
+      <div class="hero-actions"><a class="button" href="{{ url_for('register') }}">Build your tracker <span aria-hidden="true">↗</span></a><a class="text-link" href="{{ url_for('login') }}">I already have an account <span aria-hidden="true">→</span></a></div>
+      <div class="trust-note"><span class="avatar-stack"><i>N</i><i>J</i><i>A</i></span><span>Made for students taking their first career steps</span></div>
+    </div>
+    <div class="preview-wrap" aria-label="Preview of the MyCareer application dashboard">
+      <div class="preview-glow"></div>
+      <div class="preview-card">
+        <div class="preview-top"><div><span class="preview-label">MONDAY, 9:41 AM</span><h2>Your search at a glance</h2></div><span class="preview-menu">•••</span></div>
+        <div class="preview-metrics"><div><span>In progress</span><strong>08</strong><small>applications</small></div><div><span>Next interview</span><strong>12 <small>Dec</small></strong><small>Product Intern</small></div></div>
+        <div class="preview-section-title"><strong>Recent applications</strong><span>View all →</span></div>
+        <div class="preview-row"><span class="company-icon icon-blue">S</span><span class="company-name"><b>Stripe</b><small>Product Intern</small></span><span class="status-pill status-interview">Interview</span></div>
+        <div class="preview-row"><span class="company-icon icon-purple">N</span><span class="company-name"><b>Notion</b><small>Junior Designer</small></span><span class="status-pill status-applied">Applied</span></div>
+        <div class="preview-row"><span class="company-icon icon-orange">A</span><span class="company-name"><b>Airbnb</b><small>UX Research Intern</small></span><span class="status-pill status-saved">Saved</span></div>
+        <div class="preview-progress"><div><span>Weekly momentum</span><b>3 of 5 goals</b></div><span class="progress-track"><i></i></span></div>
+      </div>
+      <div class="float-note"><span class="float-check">✓</span><span><b>You're on track</b><small>Follow-up due tomorrow</small></span></div>
+    </div>
+  </div>
+</section>
+<section class="benefits-section"><div class="container"><div class="section-heading"><div><div class="eyebrow">LESS SPREADSHEETS, MORE MOMENTUM</div><h2>Everything in one place.</h2></div><p>Keep the details close so you can focus on finding the right opportunity.</p></div><div class="benefit-grid">
+  <article class="benefit-card"><span class="benefit-icon">↗</span><h3>See your progress</h3><p>Know where each application stands, from first save to final decision.</p></article>
+  <article class="benefit-card"><span class="benefit-icon">◷</span><h3>Stay ahead of dates</h3><p>Keep follow-ups, application dates and interview notes together.</p></article>
+  <article class="benefit-card"><span class="benefit-icon">✦</span><h3>Keep your focus</h3><p>A clear, personal dashboard helps make a big search feel manageable.</p></article>
+</div></div></section>
+<section class="bottom-cta"><div class="container cta-inner"><div><div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div><h2>Ready to get organised?</h2></div><a class="button button-light" href="{{ url_for('register') }}">Create your free account <span aria-hidden="true">↗</span></a></div></section>
+{% endblock %}
