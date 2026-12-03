@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<section class="app-page"><div class="container">
+<div class="page-heading"><div><div class="eyebrow">YOUR SPACE</div><h1>Good to see you, {{ current_user.name.split(' ')[0] }}.</h1><p class="muted">Here's how your job search is moving along.</p></div><a class="button" href="{{ url_for('add_application') }}">＋ Add application</a></div>
+<div class="stat-grid">
+<div class="stat-card"><span class="stat-label">Total tracked</span><strong>{{ total }}</strong><small>roles in your tracker</small></div>
+<div class="stat-card"><span class="stat-label">Applied</span><strong>{{ counts.get('Applied', 0) }}</strong><small>waiting for a reply</small></div>
+<div class="stat-card"><span class="stat-label">Interviews</span><strong>{{ counts.get('Interview', 0) }}</strong><small>next step in progress</small></div>
+<div class="stat-card"><span class="stat-label">Offers</span><strong>{{ counts.get('Offer', 0) }}</strong><small>great work getting here</small></div>
+</div>
+<div class="content-panel"><div class="panel-heading"><div><h2>Recent applications</h2><p class="muted">Your latest opportunities and updates.</p></div><a class="text-link" href="{{ url_for('applications') }}">See all <span aria-hidden="true">→</span></a></div>
+{% if recent %}<div class="application-list">{% for item in recent %}<div class="application-row"><span class="company-icon icon-{{ loop.index0 % 4 }}">{{ item.company[:1]|upper }}</span><div class="application-info"><b>{{ item.role }}</b><span>{{ item.company }}{% if item.applied_date %} · Added {{ item.applied_date }}{% endif %}</span></div><span class="status-pill status-{{ item.status|lower }}">{{ item.status }}</span><a class="row-arrow" href="{{ url_for('applications') }}" aria-label="View applications">→</a></div>{% endfor %}</div>
+{% else %}<div class="empty-state"><span class="empty-illustration">↗</span><h3>Your tracker starts here</h3><p>Add the first role you're interested in. You can update its status as you move through the process.</p><a class="button" href="{{ url_for('add_application') }}">Add your first application</a></div>{% endif %}
+</div></div></section>
+{% endblock %}
