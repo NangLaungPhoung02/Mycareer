@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Jobs | MyCareer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/jobs.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">
+        <span class="logo-icon">▣</span>
+        <span>My <strong>Career</strong></span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/jobs" class="active">Find Jobs</a>
+        <a href="/login">Dashboard</a>
+    </nav>
+
+    <div class="nav-account">
+        <a href="/login">Log in</a>
+        <a href="/register" class="register-button">Get started</a>
+    </div>
+</header>
+
+<main class="jobs-page">
+    <div class="page-heading">
+        <h1>Find Jobs</h1>
+        <p>Browse opportunities that match your goals.</p>
+    </div>
+
+    <section class="filters" aria-label="Filter jobs">
+        <input
+            id="job-search"
+            type="search"
+            placeholder="Search by title, company, or location..."
+            aria-label="Search jobs"
+        >
+
+        <div class="filter-group" data-group="type">
+            <button class="filter-button selected" data-value="all">All Types</button>
+            <button class="filter-button" data-value="Full-time">Full-time</button>
+            <button class="filter-button" data-value="Part-time">Part-time</button>
+            <button class="filter-button" data-value="Internship">Internship</button>
+        </div>
+
+        <div class="filter-group" data-group="mode">
+            <button class="filter-button selected" data-value="all">All Modes</button>
+            <button class="filter-button" data-value="Remote">Remote</button>
+            <button class="filter-button" data-value="On-site">On-site</button>
+            <button class="filter-button" data-value="Hybrid">Hybrid</button>
+        </div>
+    </section>
+
+    <section class="jobs-layout">
+        <div class="job-list" id="job-list">
+
+            <article class="job-card selected"
+                tabindex="0"
+                data-title="Content Writer — Part-time"
+                data-company="Medium"
+                data-type="Part-time"
+                data-mode="Remote"
+                data-location="Remote"
+                data-salary="USD 30,000 – 50,000"
+                data-description="Create compelling editorial content for a creator community. Flexible schedule and work from anywhere. Focus on technology, culture, and personal development topics.">
+                <div class="company-icon">M</div>
+                <div class="job-info">
+                    <h2>Content Writer — Part-time</h2>
+                    <p class="company">Medium</p>
+                    <div class="job-tags">
+                        <span class="tag part-time">Part-time</span>
+                        <span class="tag remote">Remote</span>
+                        <span class="job-meta">⌖ Remote</span>
+                        <span class="job-meta">＄ USD30k – 50k</span>
+                    </div>
+                </div>
+                <button class="bookmark" type="button" aria-label="Save Content Writer job">♧</button>
+            </article>
+
+            <article class="job-card"
+                tabindex="0"
+                data-title="Marketing Coordinator"
+                data-company="Canva"
+                data-type="Full-time"
+                data-mode="On-site"
+                data-location="Sydney, Australia"
+                data-salary="USD 60,000 – 80,000"
+                data-description="Support marketing campaigns, coordinate content, and work with a creative team to help deliver projects.">
+                <div class="company-icon">C</div>
+                <div class="job-info">
+                    <h2>Marketing Coordinator</h2>
+                    <p class="company">Canva</p>
+                    <div class="job-tags">
+                        <span class="tag full-time">Full-time</span>
+                        <span class="tag onsite">On-site</span>
+                        <span class="job-meta">⌖ Sydney, Australia</span>
+                        <span class="job-meta">＄ USD60k – 80k</span>
+                    </div>
+                </div>
+                <button class="bookmark" type="button" aria-label="Save Marketing Coordinator job">♧</button>
+            </article>
+
+            <article class="job-card"
+                tabindex="0"
+                data-title="Backend Developer Intern"
+                data-company="Shopify"
+                data-type="Internship"
+                data-mode="Hybrid"
+                data-location="Toronto, Canada"
+                data-salary="USD 5,000 – 7,000"
+                data-description="Work with the engineering team on backend features, learn from experienced developers, and contribute to product improvements.">
+                <div class="company-icon">S</div>
+                <div class="job-info">
+                    <h2>Backend Developer Intern</h2>
+                    <p class="company">Shopify</p>
+                    <div class="job-tags">
+                        <span class="tag internship">Internship</span>
+                        <span class="tag hybrid">Hybrid</span>
+                        <span class="job-meta">⌖ Toronto, Canada</span>
+                        <span class="job-meta">＄ USD5k – 7k</span>
+                    </div>
+                </div>
+                <button class="bookmark" type="button" aria-label="Save Backend Developer Intern job">♧</button>
+            </article>
+
+            <article class="job-card"
+                tabindex="0"
+                data-title="Frontend Engineering Intern"
+                data-company="Stripe"
+                data-type="Internship"
+                data-mode="Hybrid"
+                data-location="San Francisco, CA"
+                data-salary="USD 5,000 – 7,000"
+                data-description="Help build and improve web interfaces while learning from a collaborative frontend engineering team.">
+                <div class="company-icon">S</div>
+                <div class="job-info">
+                    <h2>Frontend Engineering Intern</h2>
+                    <p class="company">Stripe</p>
+                    <div class="job-tags">
+                        <span class="tag internship">Internship</span>
+                        <span class="tag hybrid">Hybrid</span>
+                        <span class="job-meta">⌖ San Francisco, CA</span>
+                        <span class="job-meta">＄ USD5k – 7k</span>
+                    </div>
+                </div>
+                <button class="bookmark" type="button" aria-label="Save Frontend Engineering Intern job">♧</button>
+            </article>
+
+            <article class="job-card"
+                tabindex="0"
+                data-title="UX Researcher"
+                data-company="Spotify"
+                data-type="Full-time"
+                data-mode="On-site"
+                data-location="Stockholm, Sweden"
+                data-salary="USD 90,000 – 130,000"
+                data-description="Plan user research, understand customer needs, and share findings with product and design teams.">
+                <div class="company-icon">S</div>
+                <div class="job-info">
+                    <h2>UX Researcher</h2>
+                    <p class="company">Spotify</p>
+                    <div class="job-tags">
+                        <span class="tag full-time">Full-time</span>
+                        <span class="tag onsite">On-site</span>
+                        <span class="job-meta">⌖ Stockholm, Sweden</span>
+                        <span class="job-meta">＄ USD90k – 130k</span>
+                    </div>
+                </div>
+                <button class="bookmark" type="button" aria-label="Save UX Researcher job">♧</button>
+            </article>
+
+            <p class="no-results" id="no-results">No jobs match your search.</p>
+        </div>
+
+        <aside class="job-details" id="job-details">
+            <div class="detail-heading">
+                <div class="company-icon" id="detail-icon">M</div>
+                <div>
+                    <h2 id="detail-title">Content Writer — Part-time</h2>
+                    <p id="detail-company">Medium</p>
+                </div>
+            </div>
+
+            <div class="detail-tags">
+                <span class="tag part-time" id="detail-type">Part-time</span>
+                <span class="tag remote" id="detail-mode">Remote</span>
+                <span class="tag location-tag" id="detail-location">Remote</span>
+            </div>
+
+            <div class="salary-box">
+                <span>SALARY RANGE</span>
+                <strong id="detail-salary">USD 30,000 – 50,000</strong>
+            </div>
+
+            <div class="description">
+                <span>DESCRIPTION</span>
+                <p id="detail-description">
+                    Create compelling editorial content for a creator community.
+                    Flexible schedule and work from anywhere. Focus on technology,
+                    culture, and personal development topics.
+                </p>
+            </div>
+
+            <a href="/register" class="details-button">View Full Details</a>
+        </aside>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <div>
+            <a href="/" class="footer-logo">My <strong>Career</strong></a>
+            <p>Organise your applications and move toward your career goals.</p>
+        </div>
+
+        <div>
+            <h3>PLATFORM</h3>
+            <a href="/jobs">Find Jobs</a>
+            <a href="/register">Create an account</a>
+        </div>
+
+        <div>
+            <h3>ACCOUNT</h3>
+            <a href="/login">Log in</a>
+            <a href="/register">Get started</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 MyCareer. All rights reserved.</span>
+        <span>Built for your next career step.</span>
+    </div>
+</footer>
+
+<script>
+    const jobCards = [...document.querySelectorAll(".job-card")];
+    const searchInput = document.querySelector("#job-search");
+    const noResults = document.querySelector("#no-results");
+    const selectedFilters = { type: "all", mode: "all" };
+
+    function showJobDetails(card) {
+        jobCards.forEach(item => item.classList.remove("selected"));
+        card.classList.add("selected");
+
+        document.querySelector("#detail-icon").textContent = card.dataset.company[0];
+        document.querySelector("#detail-title").textContent = card.dataset.title;
+        document.querySelector("#detail-company").textContent = card.dataset.company;
+        document.querySelector("#detail-type").textContent = card.dataset.type;
+        document.querySelector("#detail-mode").textContent = card.dataset.mode;
+        document.querySelector("#detail-location").textContent = card.dataset.location;
+        document.querySelector("#detail-salary").textContent = card.dataset.salary;
+        document.querySelector("#detail-description").textContent = card.dataset.description;
+
+        document.querySelector("#detail-type").className =
+            "tag " + card.dataset.type.toLowerCase().replace("-", "");
+        document.querySelector("#detail-mode").className =
+            "tag " + card.dataset.mode.toLowerCase();
+    }
+
+    function filterJobs() {
+        const query = searchInput.value.toLowerCase();
+        let visibleCount = 0;
+
+        jobCards.forEach(card => {
+            const searchableText =
+                `${card.dataset.title} ${card.dataset.company} ${card.dataset.location}`.toLowerCase();
+
+            const matchesSearch = searchableText.includes(query);
+            const matchesType =
+                selectedFilters.type === "all" ||
+                card.dataset.type === selectedFilters.type;
+            const matchesMode =
+                selectedFilters.mode === "all" ||
+                card.dataset.mode === selectedFilters.mode;
+
+            const visible = matchesSearch && matchesType && matchesMode;
+            card.hidden = !visible;
+            if (visible) visibleCount++;
+        });
+
+        noResults.style.display = visibleCount ? "none" : "block";
+
+        const selectedCard = document.querySelector(".job-card.selected");
+        if (!selectedCard || selectedCard.hidden) {
+            const firstVisibleCard = jobCards.find(card => !card.hidden);
+            if (firstVisibleCard) showJobDetails(firstVisibleCard);
+        }
+    }
+
+    document.querySelectorAll(".filter-group").forEach(group => {
+        group.querySelectorAll(".filter-button").forEach(button => {
+            button.addEventListener("click", () => {
+                group.querySelectorAll(".filter-button")
+                    .forEach(item => item.classList.remove("selected"));
+                button.classList.add("selected");
+
+                selectedFilters[group.dataset.group] = button.dataset.value;
+                filterJobs();
+            });
+        });
+    });
+
+    searchInput.addEventListener("input", filterJobs);
+
+    jobCards.forEach(card => {
+        card.addEventListener("click", event => {
+            if (event.target.closest(".bookmark")) {
+                event.stopPropagation();
+                event.target.classList.toggle("saved");
+                event.target.textContent =
+                    event.target.classList.contains("saved") ? "♥" : "♧";
+                return;
+            }
+            showJobDetails(card);
+        });
+
+        card.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                showJobDetails(card);
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
